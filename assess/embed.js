@@ -58,7 +58,7 @@
       <div class="hda-feature"><img src="${asset("icon-speed.png")}" alt=""><div><b>かんたん${four ? "<br>スピード査定" : "査定"}</b><small>写真を送るだけで${four ? "即結果！" : "OK"}</small></div></div>
       <div class="hda-feature"><img src="${asset("icon-recycle.png")}" alt=""><div><b>${four ? "環境にやさしい<br>" : ""}リサイクル</b><small>資源をつなぎ、未来をつくる。</small></div></div>
       ${four ? `<div class="hda-feature"><img src="${asset("icon-price.png")}" alt=""><div><b>高価買取</b><small>相場に基づく適正価格</small></div></div>` : ""}
-      <div class="hda-feature"><img src="${asset("icon-delivery.png")}" alt=""><div><b>持込・出張買取${four ? "<br>どちらも" : ""}対応</b><small>全国対応・大量もOK</small></div></div>
+      <div class="hda-feature"><img src="${asset("icon-delivery.png")}" alt=""><div><b>出張買取</b><small>全道どこでも出張費無料</small></div></div>
     </section>`;
 
   /* ---------------- テンプレート ---------------- */
