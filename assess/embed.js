@@ -200,7 +200,7 @@
           <div><dt>品目</dt><dd data-el="dType">—</dd></div>
           <div><dt>判定方法</dt><dd data-el="dMethod">—</dd></div>
           <div><dt>重量・単価</dt><dd data-el="dCalc">—</dd></div>
-          <div><dt>買取方法</dt><dd>持込・出張買取</dd></div>
+          <div><dt>買取方法</dt><dd>出張買取・持込・宅配</dd></div>
         </dl>
         <p class="hda-detail__note">正確な重量・状態を確認後、買取金額が確定します。</p>
       </div>
