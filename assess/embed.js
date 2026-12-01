@@ -55,10 +55,10 @@
 
   const featuresHtml = (four) => `
     <section class="hda-abs hda-features ${four ? "" : "hda-features--3"}" aria-label="特徴">
-      <div class="hda-feature"><img src="${asset(four ? "icon-delivery.png" : "icon-speed.png")}" alt=""><div>${four ? "<b>かんたん<br>出張買取</b><small>全道どこでも出張費無料</small>" : "<b>かんたん査定</b><small>写真を送るだけでOK</small>"}</div></div>
+      <div class="hda-feature"><img src="${asset("icon-delivery.png")}" alt=""><div><b>出張買取</b><small>全道どこでも出張費無料</small></div></div>
       <div class="hda-feature"><img src="${asset("icon-recycle.png")}" alt=""><div><b>${four ? "環境にやさしい<br>" : ""}リサイクル</b><small>資源をつなぎ、未来をつくる。</small></div></div>
       ${four ? `<div class="hda-feature"><img src="${asset("icon-price.png")}" alt=""><div><b>高価買取</b><small>相場に基づく適正価格</small></div></div>` : ""}
-      <div class="hda-feature"><img src="${asset(four ? "icon-parcel.png" : "icon-delivery.png")}" alt=""><div>${four ? "<b>持込・宅配<br>どちらも対応</b><small>全国対応・大量もOK</small>" : "<b>持込・出張買取対応</b><small>全道どこでも出張費無料</small>"}</div></div>
+      <div class="hda-feature"><img src="${asset("icon-parcel.png")}" alt=""><div><b>持込・宅配${four ? "<br>どちらも" : ""}対応</b><small>全国対応・大量もOK</small></div></div>
     </section>`;
 
   /* ---------------- テンプレート ---------------- */
