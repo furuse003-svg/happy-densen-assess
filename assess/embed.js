@@ -55,10 +55,10 @@
 
   const featuresHtml = (four) => `
     <section class="hda-abs hda-features ${four ? "" : "hda-features--3"}" aria-label="特徴">
-      <div class="hda-feature"><img src="${asset("icon-speed.png")}" alt=""><div>${four ? "<b>かんたん<br>出張買取</b><small>全道どこでも出張費無料</small>" : "<b>かんたん査定</b><small>写真を送るだけでOK</small>"}</div></div>
+      <div class="hda-feature"><img src="${asset(four ? "icon-delivery.png" : "icon-speed.png")}" alt=""><div>${four ? "<b>かんたん<br>出張買取</b><small>全道どこでも出張費無料</small>" : "<b>かんたん査定</b><small>写真を送るだけでOK</small>"}</div></div>
       <div class="hda-feature"><img src="${asset("icon-recycle.png")}" alt=""><div><b>${four ? "環境にやさしい<br>" : ""}リサイクル</b><small>資源をつなぎ、未来をつくる。</small></div></div>
       ${four ? `<div class="hda-feature"><img src="${asset("icon-price.png")}" alt=""><div><b>高価買取</b><small>相場に基づく適正価格</small></div></div>` : ""}
-      <div class="hda-feature"><img src="${asset("icon-delivery.png")}" alt=""><div>${four ? "<b>持込・宅配<br>どちらも対応</b><small>全国対応・大量もOK</small>" : "<b>持込・出張買取対応</b><small>全道どこでも出張費無料</small>"}</div></div>
+      <div class="hda-feature"><img src="${asset(four ? "icon-parcel.png" : "icon-delivery.png")}" alt=""><div>${four ? "<b>持込・宅配<br>どちらも対応</b><small>全国対応・大量もOK</small>" : "<b>持込・出張買取対応</b><small>全道どこでも出張費無料</small>"}</div></div>
     </section>`;
 
   /* ---------------- テンプレート ---------------- */
@@ -147,7 +147,7 @@
         </div>
         <p class="hda-panel__lead" data-el="typesLead">違う種類なら、タップして選び直してください。</p>
         <div class="hda-types" data-el="types">
-          <button type="button" class="hda-type" data-type="hachi"><span class="hda-type__swatch hda-type__swatch--hachi"><i></i></span><span class="hda-type__name">8割銅線</span><span class="hda-type__desc">黒色・断面の銅率 約80%</span><span class="hda-type__price"><b data-price="hachi"></b>円/kg</span></button>
+          <button type="button" class="hda-type" data-type="hachi"><span class="hda-type__swatch hda-type__swatch--hachi"><i></i></span><span class="hda-type__name">8割銅線</span><span class="hda-type__desc">断面の銅率 約80%</span><span class="hda-type__price"><b data-price="hachi"></b>円/kg</span></button>
           <button type="button" class="hda-type" data-type="roku"><span class="hda-type__swatch hda-type__swatch--roku"><i></i></span><span class="hda-type__name">6割銅線</span><span class="hda-type__desc">黒色・断面の銅率 約60%</span><span class="hda-type__price"><b data-price="roku"></b>円/kg</span></button>
           <button type="button" class="hda-type" data-type="f"><span class="hda-type__swatch hda-type__swatch--f"><i></i></span><span class="hda-type__name">Fケーブル（VA線）</span><span class="hda-type__desc">灰色・平たい形</span><span class="hda-type__price"><b data-price="f"></b>円/kg</span></button>
         </div>
@@ -256,7 +256,7 @@
     const forcedGogo = qs.get("happy");
 
     const TYPES = {
-      hachi: { key: "hachi", name: "8割銅線", tag: "黒色電線・断面の銅率 約80%" },
+      hachi: { key: "hachi", name: "8割銅線", tag: "断面の銅率 約80%" },
       roku: { key: "roku", name: "6割銅線", tag: "黒色電線・断面の銅率 約60%" },
       f: { key: "f", name: "Fケーブル（VA線）", tag: "灰色電線・平たい形" }
     };
