@@ -53,12 +53,13 @@
     <img class="hda-abs hda-title" src="${asset("title.jpg")}" alt="AIサイボーグ中村の電線自動査定">
     <p class="hda-abs hda-recycle">RECYCLE<br>REUSE<br>CONNECT<br>TO<br>TOMORROW</p>`;
 
-  const featuresHtml = (four) => `
-    <section class="hda-abs hda-features ${four ? "" : "hda-features--3"}" aria-label="特徴">
+  // 特徴4項目（査定前・査定結果・最強バージョンで共通。2026-12-08 お客さん指示で3画面とも同じ内容に）
+  const featuresHtml = () => `
+    <section class="hda-abs hda-features" aria-label="特徴">
       <div class="hda-feature"><img src="${asset("icon-delivery.png")}" alt=""><div><b>出張買取</b><small>全道どこでも出張費無料</small></div></div>
-      <div class="hda-feature"><img src="${asset("icon-recycle.png")}" alt=""><div><b>${four ? "環境にやさしい<br>" : ""}リサイクル</b><small>資源をつなぎ、未来をつくる。</small></div></div>
-      ${four ? `<div class="hda-feature"><img src="${asset("icon-price.png")}" alt=""><div><b>高価買取</b><small>相場に基づく適正価格</small></div></div>` : ""}
-      <div class="hda-feature"><img src="${asset("icon-parcel.png")}" alt=""><div><b>持込・宅配${four ? "<br>どちらも" : ""}対応</b><small>全国対応・大量もOK</small></div></div>
+      <div class="hda-feature"><img src="${asset("icon-recycle.png")}" alt=""><div><b>環境にやさしい<br>リサイクル</b><small>資源をつなぎ、未来をつくる。</small></div></div>
+      <div class="hda-feature"><img src="${asset("icon-price.png")}" alt=""><div><b>高価買取</b><small>相場に基づく適正価格</small></div></div>
+      <div class="hda-feature"><img src="${asset("icon-parcel.png")}" alt=""><div><b>持込・宅配<br>どちらも対応</b><small>全国対応・大量もOK</small></div></div>
     </section>`;
 
   /* ---------------- テンプレート ---------------- */
@@ -123,7 +124,7 @@
         </div>
       </section>
 
-      ${featuresHtml(true)}
+      ${featuresHtml()}
     </section>
 
     <!-- ========== 画面B: AI解析（種類の確認 + 重量入力） ========== -->
@@ -207,7 +208,7 @@
       <div class="hda-abs hda-line-wrap"><a class="hda-btn hda-btn--line" data-el="lineLink2" href="#" target="_blank" rel="noopener"><span class="hda-line__icon">LINE</span><span>LINEで正式査定を依頼する</span><span class="hda-chev" aria-hidden="true">›</span></a></div>
       <div class="hda-abs hda-again-wrap"><button type="button" class="hda-btn hda-btn--ghost" data-el="again">別の写真で査定する<span class="hda-chev" aria-hidden="true">›</span></button></div>
       <div class="hda-abs hda-top-wrap"><a class="hda-btn hda-btn--ghost" data-el="topLink" href="#">トップページへ<span class="hda-chev" aria-hidden="true">›</span></a></div>
-      ${featuresHtml(false)}
+      ${featuresHtml()}
     </section>
 
     <!-- ========== 画面D: 査定結果・最強（大当たり） ========== -->
@@ -234,6 +235,7 @@
         <div class="hda-cyber-slot"><button type="button" class="hda-cyber-btn" data-el="retry"><span>もう一度査定する</span><span class="hda-chev" aria-hidden="true">›</span></button></div>
         <div class="hda-cyber-slot"><a class="hda-cyber-btn" data-el="topLink2" href="#"><span>トップページへ</span><span class="hda-chev" aria-hidden="true">›</span></a></div>
       </div>
+      ${featuresHtml()}
     </section>
     <div class="hda-cutin-fx" data-el="cutinFx" hidden aria-hidden="true"><span class="hda-cutin-fx__flash"></span><span class="hda-cutin-fx__stripes"></span><span class="hda-cutin-fx__text">JACKPOT!!</span></div>
   </div>

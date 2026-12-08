@@ -410,7 +410,9 @@
 .hda-screen--upload .hda-bubble--ai img { width: 44px; height: 54px; }
 .hda-screen--upload .hda-checks { top: 404px; left: 520px; width: 296px; font-size: 16px; gap: 8px; }
 .hda-example { top: 596px; left: 520px; width: 296px; }
-.hda-screen--upload .hda-features { top: 866px; left: 0; width: 840px; grid-template-columns: repeat(2, 1fr); gap: 12px 24px; padding: 16px 28px; }
+/* 特徴4項目は査定前・査定結果・最強バージョンで同じ見た目（2列×2段） */
+.hda-screen--upload .hda-features, .hda-screen--result .hda-features, .hda-screen--jackpot .hda-features { left: 0; width: 840px; height: auto; grid-template-columns: repeat(2, 1fr); gap: 12px 24px; padding: 16px 28px; }
+.hda-screen--upload .hda-features { top: 866px; }
 
 /* --- AI解析 --- */
 .hda-screen--analyze { height: 990px; }
@@ -425,7 +427,7 @@
 .hda-screen--analyze .hda-bubble--ai img { width: 44px; height: 54px; }
 
 /* --- 査定完了（通常） --- */
-.hda-screen--result { height: 1374px; }
+.hda-screen--result { height: 1446px; } /* 特徴4項目（高さ184）の下端まで */
 .hda-screen--result .hda-title { top: 22px; left: 24px; width: 470px; }
 .hda-screen--result .hda-recycle { top: 54px; left: 744px; font-size: 12px; }
 .hda-screen--result .hda-recycle::before, .hda-screen--result .hda-recycle::after { width: 56px; }
@@ -459,15 +461,14 @@
 .hda-cyber-btn:hover::before { background: #0d2238; }
 .hda-cyber-btn:focus-visible { outline: none; }
 .hda-cyber-slot:has(:focus-visible) { outline: 6px solid #FFD43D; outline-offset: 2px; } /* ボタン自体は clip-path で切れるので外側の枠に出す */
-.hda-screen--result .hda-features { top: 1262px; left: 0; width: 840px; height: 112px; padding: 16px 24px; gap: 12px; }
-.hda-screen--result .hda-feature img { width: 48px; height: 48px; }
-.hda-screen--result .hda-feature b { font-size: 16px; }
+.hda-screen--result .hda-features { top: 1262px; }
 .hda-card__photo img { width: 100%; max-width: 300px; height: 190px; }
 .hda-detail__rows > div { grid-template-columns: 180px 1fr; font-size: 18px; }
 
 /* --- 最強（カットイン）: 1120px のアートボードを 0.75 倍で収める --- */
-.hda-screen--jackpot { width: 840px; height: 1052px; }
-.hda-screen--jackpot.is-cutin { height: 100%; min-height: 1052px; background: #030814; } /* 通常結果より短い分は暗く塗る */
+.hda-screen--jackpot { width: 840px; height: 1236px; }
+.hda-screen--jackpot.is-cutin { height: 100%; min-height: 1236px; background: #030814; } /* 通常結果より短い分は暗く塗る */
+.hda-screen--jackpot .hda-features { top: 1052px; z-index: 2; } /* アートボード（0.75倍で高さ1052）のすぐ下 */
 .hda-jackpot-inner { position: absolute; top: 0; left: 0; width: 1120px; height: 1402px; transform: scale(.75); transform-origin: 0 0; }
 
 /* 紙吹雪キャンバス */
@@ -616,12 +617,13 @@ window.HAPPY_ASSETS = {"bg-cyber.jpg": "data:image/jpeg;base64,/9j/4AAQSkZJRgABA
     <img class="hda-abs hda-title" src="${asset("title.jpg")}" alt="AIサイボーグ中村の電線自動査定">
     <p class="hda-abs hda-recycle">RECYCLE<br>REUSE<br>CONNECT<br>TO<br>TOMORROW</p>`;
 
-  const featuresHtml = (four) => `
-    <section class="hda-abs hda-features ${four ? "" : "hda-features--3"}" aria-label="特徴">
+  // 特徴4項目（査定前・査定結果・最強バージョンで共通。2026-12-08 お客さん指示で3画面とも同じ内容に）
+  const featuresHtml = () => `
+    <section class="hda-abs hda-features" aria-label="特徴">
       <div class="hda-feature"><img src="${asset("icon-delivery.png")}" alt=""><div><b>出張買取</b><small>全道どこでも出張費無料</small></div></div>
-      <div class="hda-feature"><img src="${asset("icon-recycle.png")}" alt=""><div><b>${four ? "環境にやさしい<br>" : ""}リサイクル</b><small>資源をつなぎ、未来をつくる。</small></div></div>
-      ${four ? `<div class="hda-feature"><img src="${asset("icon-price.png")}" alt=""><div><b>高価買取</b><small>相場に基づく適正価格</small></div></div>` : ""}
-      <div class="hda-feature"><img src="${asset("icon-parcel.png")}" alt=""><div><b>持込・宅配${four ? "<br>どちらも" : ""}対応</b><small>全国対応・大量もOK</small></div></div>
+      <div class="hda-feature"><img src="${asset("icon-recycle.png")}" alt=""><div><b>環境にやさしい<br>リサイクル</b><small>資源をつなぎ、未来をつくる。</small></div></div>
+      <div class="hda-feature"><img src="${asset("icon-price.png")}" alt=""><div><b>高価買取</b><small>相場に基づく適正価格</small></div></div>
+      <div class="hda-feature"><img src="${asset("icon-parcel.png")}" alt=""><div><b>持込・宅配<br>どちらも対応</b><small>全国対応・大量もOK</small></div></div>
     </section>`;
 
   /* ---------------- テンプレート ---------------- */
@@ -686,7 +688,7 @@ window.HAPPY_ASSETS = {"bg-cyber.jpg": "data:image/jpeg;base64,/9j/4AAQSkZJRgABA
         </div>
       </section>
 
-      ${featuresHtml(true)}
+      ${featuresHtml()}
     </section>
 
     <!-- ========== 画面B: AI解析（種類の確認 + 重量入力） ========== -->
@@ -770,7 +772,7 @@ window.HAPPY_ASSETS = {"bg-cyber.jpg": "data:image/jpeg;base64,/9j/4AAQSkZJRgABA
       <div class="hda-abs hda-line-wrap"><a class="hda-btn hda-btn--line" data-el="lineLink2" href="#" target="_blank" rel="noopener"><span class="hda-line__icon">LINE</span><span>LINEで正式査定を依頼する</span><span class="hda-chev" aria-hidden="true">›</span></a></div>
       <div class="hda-abs hda-again-wrap"><button type="button" class="hda-btn hda-btn--ghost" data-el="again">別の写真で査定する<span class="hda-chev" aria-hidden="true">›</span></button></div>
       <div class="hda-abs hda-top-wrap"><a class="hda-btn hda-btn--ghost" data-el="topLink" href="#">トップページへ<span class="hda-chev" aria-hidden="true">›</span></a></div>
-      ${featuresHtml(false)}
+      ${featuresHtml()}
     </section>
 
     <!-- ========== 画面D: 査定結果・最強（大当たり） ========== -->
@@ -797,6 +799,7 @@ window.HAPPY_ASSETS = {"bg-cyber.jpg": "data:image/jpeg;base64,/9j/4AAQSkZJRgABA
         <div class="hda-cyber-slot"><button type="button" class="hda-cyber-btn" data-el="retry"><span>もう一度査定する</span><span class="hda-chev" aria-hidden="true">›</span></button></div>
         <div class="hda-cyber-slot"><a class="hda-cyber-btn" data-el="topLink2" href="#"><span>トップページへ</span><span class="hda-chev" aria-hidden="true">›</span></a></div>
       </div>
+      ${featuresHtml()}
     </section>
     <div class="hda-cutin-fx" data-el="cutinFx" hidden aria-hidden="true"><span class="hda-cutin-fx__flash"></span><span class="hda-cutin-fx__stripes"></span><span class="hda-cutin-fx__text">JACKPOT!!</span></div>
   </div>
