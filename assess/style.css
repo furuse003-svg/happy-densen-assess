@@ -430,7 +430,7 @@
 
 /* --- 最強（カットイン）: 1120px のアートボードを 0.75 倍で収める --- */
 .hda-screen--jackpot { width: 840px; height: 1236px; }
-.hda-screen--jackpot.is-cutin { height: 100%; min-height: 1236px; background: #030814; } /* 通常結果より短い分は暗く塗る */
+.hda-screen--jackpot.is-cutin { background: #030814; } /* カットイン中は枠の高さをこの画面（1236）に合わせ、下の通常結果は見せない */
 .hda-screen--jackpot .hda-features { top: 1052px; z-index: 2; } /* アートボード（0.75倍で高さ1052）のすぐ下 */
 .hda-jackpot-inner { position: absolute; top: 0; left: 0; width: 1120px; height: 1402px; transform: scale(.75); transform-origin: 0 0; }
 

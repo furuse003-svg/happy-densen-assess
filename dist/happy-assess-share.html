@@ -464,7 +464,7 @@
 
 /* --- 最強（カットイン）: 1120px のアートボードを 0.75 倍で収める --- */
 .hda-screen--jackpot { width: 840px; height: 1236px; }
-.hda-screen--jackpot.is-cutin { height: 100%; min-height: 1236px; background: #030814; } /* 通常結果より短い分は暗く塗る */
+.hda-screen--jackpot.is-cutin { background: #030814; } /* カットイン中は枠の高さをこの画面（1236）に合わせ、下の通常結果は見せない */
 .hda-screen--jackpot .hda-features { top: 1052px; z-index: 2; } /* アートボード（0.75倍で高さ1052）のすぐ下 */
 .hda-jackpot-inner { position: absolute; top: 0; left: 0; width: 1120px; height: 1402px; transform: scale(.75); transform-origin: 0 0; }
 
@@ -836,7 +836,9 @@ window.HAPPY_ASSETS = {"bg-cyber.jpg": "data:image/jpeg;base64,/9j/4AAQSkZJRgABA
       const w = root.clientWidth || CANVAS_W;
       const scale = Math.min(1, w / CANVAS_W);
       const screen = root.querySelector(`.hda-screen[data-screen="${state.screen}"]`);
-      const h = screen ? screen.offsetHeight : 1400;
+      // 最強バージョンのカットイン中は、その高さで枠を切る（下に通常結果や暗い余白を見せない）
+      const cut = root.querySelector('.hda-screen--jackpot.is-cutin:not([hidden])');
+      const h = cut ? cut.offsetHeight : screen ? screen.offsetHeight : 1400;
       canvas.style.transform = `scale(${scale})`;
       root.style.height = `${Math.round(h * scale)}px`;
     }
@@ -1372,6 +1374,7 @@ window.HAPPY_ASSETS = {"bg-cyber.jpg": "data:image/jpeg;base64,/9j/4AAQSkZJRgABA
       await sleep(180);
       jackpot.hidden = false;
       jackpot.classList.add("is-cutin", "is-enter");
+      fitCanvas();
       vibrate([40, 40, 40, 40, 200]);
       window.scrollTo({ top: Math.max(0, root.getBoundingClientRect().top + window.scrollY - (typeof CFG.scrollOffset === "number" ? CFG.scrollOffset : 80)), behavior: "smooth" });
       await sleep(700);
@@ -1384,6 +1387,7 @@ window.HAPPY_ASSETS = {"bg-cyber.jpg": "data:image/jpeg;base64,/9j/4AAQSkZJRgABA
     function hideCutin() {
       jackpot.hidden = true;
       jackpot.classList.remove("is-cutin", "is-enter", "is-win");
+      fitCanvas();
       const fx = el("cutinFx"); fx.hidden = true; fx.classList.remove("is-run");
     }
 

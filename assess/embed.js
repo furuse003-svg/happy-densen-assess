@@ -277,7 +277,9 @@
       const w = root.clientWidth || CANVAS_W;
       const scale = Math.min(1, w / CANVAS_W);
       const screen = root.querySelector(`.hda-screen[data-screen="${state.screen}"]`);
-      const h = screen ? screen.offsetHeight : 1400;
+      // 最強バージョンのカットイン中は、その高さで枠を切る（下に通常結果や暗い余白を見せない）
+      const cut = root.querySelector('.hda-screen--jackpot.is-cutin:not([hidden])');
+      const h = cut ? cut.offsetHeight : screen ? screen.offsetHeight : 1400;
       canvas.style.transform = `scale(${scale})`;
       root.style.height = `${Math.round(h * scale)}px`;
     }
@@ -813,6 +815,7 @@
       await sleep(180);
       jackpot.hidden = false;
       jackpot.classList.add("is-cutin", "is-enter");
+      fitCanvas();
       vibrate([40, 40, 40, 40, 200]);
       window.scrollTo({ top: Math.max(0, root.getBoundingClientRect().top + window.scrollY - (typeof CFG.scrollOffset === "number" ? CFG.scrollOffset : 80)), behavior: "smooth" });
       await sleep(700);
@@ -825,6 +828,7 @@
     function hideCutin() {
       jackpot.hidden = true;
       jackpot.classList.remove("is-cutin", "is-enter", "is-win");
+      fitCanvas();
       const fx = el("cutinFx"); fx.hidden = true; fx.classList.remove("is-run");
     }
 
