@@ -2,7 +2,7 @@
 /**
  * Plugin Name: ハッピーデンセン AI自動査定
  * Description: 電線の写真から種類を判別し、重量を入れると参考査定金額を表示する査定ウィジェット。ページにショートコード [happy_assess] を置くと表示されます。買取単価は価格表ページから自動取得できます。
- * Version: 1.0.11
+ * Version: 1.0.12
  * Requires at least: 6.0
  * Requires PHP: 7.4
  * Author: From North
@@ -13,7 +13,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'HDA_VERSION', '1.0.11' );
+define( 'HDA_VERSION', '1.0.12' );
 define( 'HDA_OPTION', 'hda_settings' );
 define( 'HDA_PRICE_CACHE', 'hda_price_cache' );
 define( 'HDA_CRON_HOOK', 'hda_refresh_prices' );
@@ -241,7 +241,13 @@ function hda_asset_version( $file ) {
 function hda_register_assets() {
 	$base = plugin_dir_url( __FILE__ ) . 'assets/';
 	wp_register_style( 'happy-densen-assess', $base . 'style.css', array(), hda_asset_version( 'style.css' ) );
-	wp_register_script( 'happy-densen-assess', $base . 'embed.js', array(), hda_asset_version( 'embed.js' ), true );
+	// JS はファイル名に版数を入れる（embed-1.0.12.js）。テーマが script の ?ver= を外していて、
+	// 同じ URL のままだとブラウザが古い embed.js を最大7日使い続けるため（2026-12-15 used-cable.net で確認）
+	$js = 'embed-' . HDA_VERSION . '.js';
+	if ( ! file_exists( plugin_dir_path( __FILE__ ) . 'assets/' . $js ) ) {
+		$js = 'embed.js';
+	}
+	wp_register_script( 'happy-densen-assess', $base . $js, array(), hda_asset_version( $js ), true );
 }
 add_action( 'wp_enqueue_scripts', 'hda_register_assets', 5 );
 
