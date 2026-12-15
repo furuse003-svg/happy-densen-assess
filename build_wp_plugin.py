@@ -70,6 +70,11 @@ if USE_WEBP:
     assert not left, f"WebP に置き換えられなかった画像参照: {left}"
     js_path.write_text(js, encoding="utf-8")
 
+# JS はファイル名に版数を入れる（embed-<版数>.js）。used-cable.net のテーマが script の ?ver= を外すため、
+# 同じ名前だとブラウザのキャッシュ（7日）で古い版が動き続ける。PHP 側も同じ名前で読み込む
+ver = re.search(r"define\( 'HDA_VERSION', '([^']+)' \)", (SRC / "happy-densen-assess.php").read_text(encoding="utf-8")).group(1)
+(OUT_DIR / "assets" / "embed.js").rename(OUT_DIR / "assets" / f"embed-{ver}.js")
+
 if OUT_ZIP.exists():
     OUT_ZIP.unlink()
 with zipfile.ZipFile(OUT_ZIP, "w", zipfile.ZIP_DEFLATED) as z:

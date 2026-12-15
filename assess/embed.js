@@ -53,12 +53,17 @@
     <img class="hda-abs hda-title" src="${asset("title.jpg")}" alt="AIサイボーグ中村の電線自動査定">
     <p class="hda-abs hda-recycle">RECYCLE<br>REUSE<br>CONNECT<br>TO<br>TOMORROW</p>`;
 
-  const featuresHtml = (four) => `
-    <section class="hda-abs hda-features ${four ? "" : "hda-features--3"}" aria-label="特徴">
-      <div class="hda-feature"><img src="${asset("icon-speed.png")}" alt=""><div><b>かんたん${four ? "<br>スピード査定" : "査定"}</b><small>写真を送るだけで${four ? "即結果！" : "OK"}</small></div></div>
-      <div class="hda-feature"><img src="${asset("icon-recycle.png")}" alt=""><div><b>${four ? "環境にやさしい<br>" : ""}リサイクル</b><small>資源をつなぎ、未来をつくる。</small></div></div>
-      ${four ? `<div class="hda-feature"><img src="${asset("icon-price.png")}" alt=""><div><b>高価買取</b><small>相場に基づく適正価格</small></div></div>` : ""}
-      <div class="hda-feature"><img src="${asset("icon-delivery.png")}" alt=""><div><b>持込・宅配${four ? "<br>どちらも" : ""}対応</b><small>全国対応・大量もOK</small></div></div>
+  // 査定日・スクリーンショットの案内（査定結果・最強バージョンの両方に出す。2026-12-15 お客さん指示）
+  const SHOT_NOTE = "この画面のスクリーンショットを撮り、店頭でご提示いただくか、LINEでお送りください。";
+  const todayText = () => { const d = new Date(); return `${d.getFullYear()}/${String(d.getMonth() + 1).padStart(2, "0")}/${String(d.getDate()).padStart(2, "0")}`; };
+
+  // 特徴4項目（査定前・査定結果・最強バージョンで共通。2026-12-08 お客さん指示で3画面とも同じ内容に）
+  const featuresHtml = () => `
+    <section class="hda-abs hda-features" aria-label="特徴">
+      <div class="hda-feature"><img src="${asset("icon-delivery.png")}" alt=""><div><b>出張買取</b><small>全道どこでも出張費無料</small></div></div>
+      <div class="hda-feature"><img src="${asset("icon-recycle.png")}" alt=""><div><b>環境にやさしい<br>リサイクル</b><small>資源をつなぎ、未来をつくる。</small></div></div>
+      <div class="hda-feature"><img src="${asset("icon-price.png")}" alt=""><div><b>高価買取</b><small>相場に基づく適正価格</small></div></div>
+      <div class="hda-feature"><img src="${asset("icon-parcel.png")}" alt=""><div><b>持込・宅配<br>どちらも対応</b><small>全国対応・大量もOK</small></div></div>
     </section>`;
 
   /* ---------------- テンプレート ---------------- */
@@ -99,7 +104,7 @@
         </label>
         <p class="hda-examples__title">断面（切り口）が見える写真でOK！</p>
         <div class="hda-examples__row hda-examples__row--3">
-          <figure><img src="${asset("ex-hachi.jpg")}" alt=""><figcaption>8割銅線<small>黒色・銅が太い</small></figcaption></figure>
+          <figure><img src="${asset("ex-hachi.jpg")}" alt=""><figcaption>8割銅線<small>被覆が薄い・銅が太い</small></figcaption></figure>
           <figure><img src="${asset("ex-roku.jpg")}" alt=""><figcaption>6割銅線<small>黒色・芯線が複数</small></figcaption></figure>
           <figure><img src="${asset("ex-f.jpg")}" alt=""><figcaption>Fケーブル<small>灰色・平たい</small></figcaption></figure>
         </div>
@@ -111,9 +116,9 @@
         <div class="hda-example__card">
           <img src="${asset("ex-hachi.jpg")}" alt="">
           <div>
-            <p class="hda-example__name">8割銅線（CVケーブル）</p>
+            <p class="hda-example__name">8割銅線</p>
             <dl class="hda-example__rows">
-              <div><dt>種類</dt><dd>黒色・銅率 約80%</dd></div>
+              <div><dt>種類</dt><dd>銅率 約80%</dd></div>
               <div><dt>重量</dt><dd>約 20 kg</dd></div>
               <div><dt>単価</dt><dd data-el="exPrice"></dd></div>
             </dl>
@@ -123,7 +128,7 @@
         </div>
       </section>
 
-      ${featuresHtml(true)}
+      ${featuresHtml()}
     </section>
 
     <!-- ========== 画面B: AI解析（種類の確認 + 重量入力） ========== -->
@@ -147,7 +152,7 @@
         </div>
         <p class="hda-panel__lead" data-el="typesLead">違う種類なら、タップして選び直してください。</p>
         <div class="hda-types" data-el="types">
-          <button type="button" class="hda-type" data-type="hachi"><span class="hda-type__swatch hda-type__swatch--hachi"><i></i></span><span class="hda-type__name">8割銅線</span><span class="hda-type__desc">黒色・断面の銅率 約80%</span><span class="hda-type__price"><b data-price="hachi"></b>円/kg</span></button>
+          <button type="button" class="hda-type" data-type="hachi"><span class="hda-type__swatch hda-type__swatch--hachi"><i></i></span><span class="hda-type__name">8割銅線</span><span class="hda-type__desc">断面の銅率 約80%</span><span class="hda-type__price"><b data-price="hachi"></b>円/kg</span></button>
           <button type="button" class="hda-type" data-type="roku"><span class="hda-type__swatch hda-type__swatch--roku"><i></i></span><span class="hda-type__name">6割銅線</span><span class="hda-type__desc">黒色・断面の銅率 約60%</span><span class="hda-type__price"><b data-price="roku"></b>円/kg</span></button>
           <button type="button" class="hda-type" data-type="f"><span class="hda-type__swatch hda-type__swatch--f"><i></i></span><span class="hda-type__name">Fケーブル（VA線）</span><span class="hda-type__desc">灰色・平たい形</span><span class="hda-type__price"><b data-price="f"></b>円/kg</span></button>
         </div>
@@ -195,18 +200,19 @@
         </div>
       </div>
       <div class="hda-abs hda-detail">
-        <div class="hda-detail__head">${ICON_DOC}査定内容</div>
+        <div class="hda-detail__head">${ICON_DOC}査定内容<span class="hda-detail__date">査定日 <span data-el="dDate">—</span></span></div>
         <dl class="hda-detail__rows">
           <div><dt>品目</dt><dd data-el="dType">—</dd></div>
           <div><dt>判定方法</dt><dd data-el="dMethod">—</dd></div>
           <div><dt>重量・単価</dt><dd data-el="dCalc">—</dd></div>
-          <div><dt>買取方法</dt><dd>持込・宅配</dd></div>
+          <div><dt>買取方法</dt><dd>出張買取・持込・宅配</dd></div>
         </dl>
-        <p class="hda-detail__note">正確な重量・状態を確認後、買取金額が確定します。</p>
+        <p class="hda-detail__note">正確な重量・状態を確認後、買取金額が確定します。<br>${SHOT_NOTE}</p>
       </div>
       <div class="hda-abs hda-line-wrap"><a class="hda-btn hda-btn--line" data-el="lineLink2" href="#" target="_blank" rel="noopener"><span class="hda-line__icon">LINE</span><span>LINEで正式査定を依頼する</span><span class="hda-chev" aria-hidden="true">›</span></a></div>
       <div class="hda-abs hda-again-wrap"><button type="button" class="hda-btn hda-btn--ghost" data-el="again">別の写真で査定する<span class="hda-chev" aria-hidden="true">›</span></button></div>
-      ${featuresHtml(false)}
+      <div class="hda-abs hda-top-wrap"><a class="hda-btn hda-btn--ghost" data-el="topLink" href="#">トップページへ<span class="hda-chev" aria-hidden="true">›</span></a></div>
+      ${featuresHtml()}
     </section>
 
     <!-- ========== 画面D: 査定結果・最強（大当たり） ========== -->
@@ -226,9 +232,14 @@
       <img class="hda-abs hda-cyber-tax" src="${asset("cyber-tax.png")}" alt="税込・概算">
       <img class="hda-abs hda-cyber-catch" src="${asset("cyber-catch.png")}" alt="その銅線を、価値に変えよう。">
       <a class="hda-abs hda-cyber-line" data-el="lineLink3" href="#" target="_blank" rel="noopener"><img src="${asset("cyber-line.png")}" alt="LINEで買取を申し込む"></a>
-      <button type="button" class="hda-abs hda-cyber-retry" data-el="retry"><img src="${asset("cyber-retry.png")}" alt="もう一度査定する"></button>
-      <p class="hda-abs hda-cyber-note">※表示金額は「単価 × 重量」の概算です。実際の買取金額は現物確認後に確定します。</p>
+      <p class="hda-abs hda-cyber-note">※表示金額は「単価 × 重量」の概算です。実際の買取金額は現物確認後に確定します。<br>査定日 <span data-el="dDate2">—</span>　${SHOT_NOTE}</p>
       </div>
+      <!-- 「もう一度査定する」「トップページへ」: LINE ボタンと同じ幅に2つ並べる（同じ形。縮小しない外側に置く） -->
+      <div class="hda-abs hda-cyber-actions">
+        <div class="hda-cyber-slot"><button type="button" class="hda-cyber-btn" data-el="retry"><span>もう一度査定する</span><span class="hda-chev" aria-hidden="true">›</span></button></div>
+        <div class="hda-cyber-slot"><a class="hda-cyber-btn" data-el="topLink2" href="#"><span>トップページへ</span><span class="hda-chev" aria-hidden="true">›</span></a></div>
+      </div>
+      ${featuresHtml()}
     </section>
     <div class="hda-cutin-fx" data-el="cutinFx" hidden aria-hidden="true"><span class="hda-cutin-fx__flash"></span><span class="hda-cutin-fx__stripes"></span><span class="hda-cutin-fx__text">JACKPOT!!</span></div>
   </div>
@@ -251,7 +262,7 @@
     const forcedGogo = qs.get("happy");
 
     const TYPES = {
-      hachi: { key: "hachi", name: "8割銅線", tag: "黒色電線・断面の銅率 約80%" },
+      hachi: { key: "hachi", name: "8割銅線", tag: "断面の銅率 約80%" },
       roku: { key: "roku", name: "6割銅線", tag: "黒色電線・断面の銅率 約60%" },
       f: { key: "f", name: "Fケーブル（VA線）", tag: "灰色電線・平たい形" }
     };
@@ -270,7 +281,9 @@
       const w = root.clientWidth || CANVAS_W;
       const scale = Math.min(1, w / CANVAS_W);
       const screen = root.querySelector(`.hda-screen[data-screen="${state.screen}"]`);
-      const h = screen ? screen.offsetHeight : 1400;
+      // 最強バージョンのカットイン中は、その高さで枠を切る（下に通常結果や暗い余白を見せない）
+      const cut = root.querySelector('.hda-screen--jackpot.is-cutin:not([hidden])');
+      const h = cut ? cut.offsetHeight : screen ? screen.offsetHeight : 1400;
       canvas.style.transform = `scale(${scale})`;
       root.style.height = `${Math.round(h * scale)}px`;
     }
@@ -780,6 +793,7 @@
       el("dType").textContent = `${TYPES[state.type].name}（${TYPES[state.type].tag}）`;
       el("dMethod").textContent = methodText;
       el("dCalc").textContent = `約 ${state.weight} kg × ${yen(PRICES[state.type])} 円/kg（税込）`;
+      el("dDate").textContent = el("dDate2").textContent = todayText();
       buildReels(el("reels"), state.amount, 6);
       goScreen("result");
       await sleep(350);
@@ -806,6 +820,7 @@
       await sleep(180);
       jackpot.hidden = false;
       jackpot.classList.add("is-cutin", "is-enter");
+      fitCanvas();
       vibrate([40, 40, 40, 40, 200]);
       window.scrollTo({ top: Math.max(0, root.getBoundingClientRect().top + window.scrollY - (typeof CFG.scrollOffset === "number" ? CFG.scrollOffset : 80)), behavior: "smooth" });
       await sleep(700);
@@ -818,6 +833,7 @@
     function hideCutin() {
       jackpot.hidden = true;
       jackpot.classList.remove("is-cutin", "is-enter", "is-win");
+      fitCanvas();
       const fx = el("cutinFx"); fx.hidden = true; fx.classList.remove("is-run");
     }
 
@@ -909,6 +925,8 @@
 
     // LINEボタン（config.lineUrl が無ければ非表示）
     ["lineLink2", "lineLink3"].forEach((k) => { if (CFG.lineUrl) el(k).href = CFG.lineUrl; else el(k).hidden = true; });
+    // 「トップページへ」: 設定（topUrl）が空ならボタンごと出さない
+    ["topLink", "topLink2"].forEach((k) => { if (CFG.topUrl) el(k).href = CFG.topUrl; else el(k).parentElement.hidden = true; });
 
     renderPrices();
     fetchRemotePrices();
