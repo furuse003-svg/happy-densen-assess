@@ -53,6 +53,10 @@
     <img class="hda-abs hda-title" src="${asset("title.jpg")}" alt="AIサイボーグ中村の電線自動査定">
     <p class="hda-abs hda-recycle">RECYCLE<br>REUSE<br>CONNECT<br>TO<br>TOMORROW</p>`;
 
+  // 査定日・スクリーンショットの案内（査定結果・最強バージョンの両方に出す。2026-12-15 お客さん指示）
+  const SHOT_NOTE = "この画面のスクリーンショットを撮り、店頭でご提示いただくか、LINEでお送りください。";
+  const todayText = () => { const d = new Date(); return `${d.getFullYear()}/${String(d.getMonth() + 1).padStart(2, "0")}/${String(d.getDate()).padStart(2, "0")}`; };
+
   // 特徴4項目（査定前・査定結果・最強バージョンで共通。2026-12-08 お客さん指示で3画面とも同じ内容に）
   const featuresHtml = () => `
     <section class="hda-abs hda-features" aria-label="特徴">
@@ -196,14 +200,14 @@
         </div>
       </div>
       <div class="hda-abs hda-detail">
-        <div class="hda-detail__head">${ICON_DOC}査定内容</div>
+        <div class="hda-detail__head">${ICON_DOC}査定内容<span class="hda-detail__date">査定日 <span data-el="dDate">—</span></span></div>
         <dl class="hda-detail__rows">
           <div><dt>品目</dt><dd data-el="dType">—</dd></div>
           <div><dt>判定方法</dt><dd data-el="dMethod">—</dd></div>
           <div><dt>重量・単価</dt><dd data-el="dCalc">—</dd></div>
           <div><dt>買取方法</dt><dd>出張買取・持込・宅配</dd></div>
         </dl>
-        <p class="hda-detail__note">正確な重量・状態を確認後、買取金額が確定します。</p>
+        <p class="hda-detail__note">正確な重量・状態を確認後、買取金額が確定します。<br>${SHOT_NOTE}</p>
       </div>
       <div class="hda-abs hda-line-wrap"><a class="hda-btn hda-btn--line" data-el="lineLink2" href="#" target="_blank" rel="noopener"><span class="hda-line__icon">LINE</span><span>LINEで正式査定を依頼する</span><span class="hda-chev" aria-hidden="true">›</span></a></div>
       <div class="hda-abs hda-again-wrap"><button type="button" class="hda-btn hda-btn--ghost" data-el="again">別の写真で査定する<span class="hda-chev" aria-hidden="true">›</span></button></div>
@@ -228,7 +232,7 @@
       <img class="hda-abs hda-cyber-tax" src="${asset("cyber-tax.png")}" alt="税込・概算">
       <img class="hda-abs hda-cyber-catch" src="${asset("cyber-catch.png")}" alt="その銅線を、価値に変えよう。">
       <a class="hda-abs hda-cyber-line" data-el="lineLink3" href="#" target="_blank" rel="noopener"><img src="${asset("cyber-line.png")}" alt="LINEで買取を申し込む"></a>
-      <p class="hda-abs hda-cyber-note">※表示金額は「単価 × 重量」の概算です。実際の買取金額は現物確認後に確定します。</p>
+      <p class="hda-abs hda-cyber-note">※表示金額は「単価 × 重量」の概算です。実際の買取金額は現物確認後に確定します。<br>査定日 <span data-el="dDate2">—</span>　${SHOT_NOTE}</p>
       </div>
       <!-- 「もう一度査定する」「トップページへ」: LINE ボタンと同じ幅に2つ並べる（同じ形。縮小しない外側に置く） -->
       <div class="hda-abs hda-cyber-actions">
@@ -789,6 +793,7 @@
       el("dType").textContent = `${TYPES[state.type].name}（${TYPES[state.type].tag}）`;
       el("dMethod").textContent = methodText;
       el("dCalc").textContent = `約 ${state.weight} kg × ${yen(PRICES[state.type])} 円/kg（税込）`;
+      el("dDate").textContent = el("dDate2").textContent = todayText();
       buildReels(el("reels"), state.amount, 6);
       goScreen("result");
       await sleep(350);
